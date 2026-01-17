@@ -1,0 +1,546 @@
+/* StuTrip AI - Premium Styles */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Root variables */
+:root {
+    --primary: #6366f1;
+    --primary-light: #818cf8;
+    --primary-dark: #4f46e5;
+    --secondary: #8b5cf6;
+    --accent: #ec4899;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --background: #0a0f1a;
+    --background-secondary: #0f172a;
+    --card: #1e293b;
+    --card-hover: #334155;
+    --glass: rgba(30, 41, 59, 0.8);
+    --glass-border: rgba(99, 102, 241, 0.2);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --glow-primary: rgba(99, 102, 241, 0.4);
+    --glow-secondary: rgba(139, 92, 246, 0.3);
+}
+
+/* Global styles */
+.stApp {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, var(--background) 0%, var(--background-secondary) 50%, #1a1033 100%);
+}
+
+/* Animated background */
+.stApp::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Main container */
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Headers */
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 8s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Glass cards */
+.stExpander {
+    background: var(--glass) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stExpander:hover {
+    border-color: var(--primary-light) !important;
+    box-shadow: 0 8px 40px var(--glow-primary);
+    transform: translateY(-2px);
+}
+
+/* Buttons with glow */
+.stButton>button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    padding: 0.75rem 1.5rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 15px var(--glow-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton>button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.stButton>button:hover::before {
+    left: 100%;
+}
+
+.stButton>button:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px var(--glow-primary), 0 0 40px var(--glow-secondary) !important;
+}
+
+.stButton>button:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Primary button */
+.stButton>button[kind="primary"] {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+}
+
+/* Form inputs with glow focus */
+.stTextInput>div>div>input,
+.stSelectbox>div>div>div,
+.stNumberInput>div>div>input {
+    background: var(--glass) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    color: var(--text) !important;
+    transition: all 0.3s ease !important;
+}
+
+.stTextInput>div>div>input:focus,
+.stSelectbox>div>div>div:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2), 0 0 20px var(--glow-primary) !important;
+}
+
+/* Slider with gradient */
+.stSlider>div>div>div>div {
+    background: linear-gradient(90deg, var(--primary), var(--secondary)) !important;
+}
+
+/* Sidebar with glassmorphism */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glass-border);
+}
+
+section[data-testid="stSidebar"] .stButton>button {
+    width: 100%;
+}
+
+/* Metrics with glow */
+.stMetric {
+    background: var(--glass) !important;
+    backdrop-filter: blur(15px);
+    padding: 1.25rem !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--glass-border) !important;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stMetric::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stMetric:hover::before {
+    opacity: 1;
+}
+
+.stMetric:hover {
+    border-color: var(--primary-light) !important;
+    box-shadow: 0 8px 30px var(--glow-primary);
+    transform: translateY(-2px);
+}
+
+.stMetric label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.stMetric>div {
+    color: var(--text);
+}
+
+/* Tabs with glow */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 0.75rem 1.25rem;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--text);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px var(--glow-primary);
+}
+
+/* Tables */
+.stTable {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+.stTable th {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 14px;
+    font-weight: 600;
+}
+
+.stTable td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Chat messages */
+.stChatMessage {
+    background: var(--glass) !important;
+    backdrop-filter: blur(15px);
+    border-radius: 16px !important;
+    border: 1px solid var(--glass-border);
+}
+
+/* Divider */
+hr {
+    border-color: var(--glass-border) !important;
+    opacity: 0.5;
+}
+
+/* Success/Warning/Error with glow */
+.stSuccess {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border: 1px solid rgba(16, 185, 129, 0.4) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.stWarning {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border: 1px solid rgba(245, 158, 11, 0.4) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+
+.stError {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+}
+
+/* Loading spinner */
+.stSpinner>div {
+    border-color: var(--primary) !important;
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 20px var(--glow-primary);
+    }
+
+    50% {
+        opacity: 0.8;
+        box-shadow: 0 0 40px var(--glow-primary);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Itinerary day cards with premium styling */
+.day-card {
+    background: linear-gradient(135deg, var(--glass) 0%, rgba(30, 41, 59, 0.6) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 1.75rem;
+    margin: 1.25rem 0;
+    border-left: 4px solid;
+    border-image: linear-gradient(180deg, var(--primary), var(--secondary)) 1;
+    border: 1px solid var(--glass-border);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.day-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent));
+}
+
+.day-card:hover {
+    transform: translateX(8px) translateY(-2px);
+    box-shadow: 0 12px 40px var(--glow-primary), -4px 0 20px var(--glow-secondary);
+    border-color: var(--primary-light);
+}
+
+/* Budget badge with glow */
+.budget-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--success), #059669);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 25px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+/* Trip type badge */
+.trip-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--secondary), var(--accent));
+    color: white;
+    padding: 6px 16px;
+    border-radius: 25px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px var(--glow-secondary);
+}
+
+/* Optimization buttons with hover glow */
+.opt-button {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 2px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.25rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.opt-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.opt-button:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 30px var(--glow-primary);
+    transform: translateY(-4px);
+}
+
+.opt-button:hover::after {
+    opacity: 0.1;
+}
+
+/* Emergency card with pulse */
+.emergency-card {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    border-radius: 16px;
+    padding: 1.25rem;
+    color: white;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(220, 38, 38, 0.4);
+    animation: pulse 2s infinite;
+}
+
+/* Map container */
+.map-container {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+}
+
+/* Download button special styling */
+.stDownloadButton>button {
+    background: linear-gradient(135deg, var(--success), #059669) !important;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4) !important;
+}
+
+.stDownloadButton>button:hover {
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5) !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .main .block-container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .stMetric {
+        padding: 1rem !important;
+    }
+
+    .day-card {
+        padding: 1.25rem;
+        margin: 1rem 0;
+    }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-light);
+}
+
+/* Selection styling */
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+/* Checkbox styling */
+.stCheckbox>label {
+    transition: all 0.2s ease;
+}
+
+.stCheckbox>label:hover {
+    color: var(--primary-light);
+}
+
+/* Form styling */
+[data-testid="stForm"] {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
